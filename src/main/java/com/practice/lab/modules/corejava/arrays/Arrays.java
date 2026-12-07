@@ -24,7 +24,6 @@ public class Arrays {
             System.out.print(arr[i] + " ");
         }
 
-
         // Populating Array during declaration
         System.out.println("\n\n------------------- Array Populated While Declaration -------------------");
         int[] directDeclareArray = {44, 23, 12, 45, 76, 41};
