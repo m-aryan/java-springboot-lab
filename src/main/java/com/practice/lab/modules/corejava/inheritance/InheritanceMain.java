@@ -10,6 +10,7 @@ public class InheritanceMain {
     // Solution: Implement multiple interfaces and override conflicting default methods.
     // Refer to: modules.corejava.interfaces
     static void main() {
+        System.out.println("----------------------- Single Inheritance -----------------------");
         SingleInheritance car = new SingleInheritance("BMW", "Black");
 
         car.setSpeed(120);     // Inherited setter
@@ -18,5 +19,22 @@ public class InheritanceMain {
         System.out.println("Brand: " + car.getBrand());
         System.out.println("Speed: " + car.getSpeed());
         System.out.println("Color: " + car.getColor());
+
+        System.out.println("\n\n----------------------- Multi-Level Inheritance -----------------------");
+
+        MultilevelInheritance mCar = new MultilevelInheritance("BMW", 4, "M5 Competition");
+
+        // Vehicle Class Method
+        mCar.setSpeed(200);
+
+        System.out.println("Brand: " + mCar.getBrand());
+        System.out.println("Speed: " + mCar.getSpeed());
+
+        // Car Class Method
+        System.out.println("Doors: " + mCar.getNumberOfDoors());
+
+
+        // SportsCar / MultilevelInheritance Class Method
+        System.out.println("Model: " + mCar.getModel());
     }
 }
