@@ -33,8 +33,20 @@ public class InheritanceMain {
         // Car Class Method
         System.out.println("Doors: " + mCar.getNumberOfDoors());
 
-
         // SportsCar / MultilevelInheritance Class Method
         System.out.println("Model: " + mCar.getModel());
+
+
+        System.out.println("\n\n----------------------- Multi-Level Inheritance -----------------------");
+
+        Developer dev = new Developer("Aryan", 650000.00, "Java");
+        dev.displayDevelopersDetails();
+
+        Manager man = new Manager("Mr. Aryan", 700000.00, 15);
+        man.displayManagersDetails();
+
+        Designer des = new Designer("Clay", 65000.00, "Figma");
+        des.displayDesignersDetails();
+
     }
 }
