@@ -1,6 +1,6 @@
 package com.practice.lab.modules.corejava.polymorphism.methodoverloading;
 
-// Method Overloading is also called as Runtime Polymorphism
+// Method Overloading is also called as Compile Time Polymorphism
 // Multiple Methods with same name but different arguments list
 // Java enables the right method depending upon the arguments passed to it
 

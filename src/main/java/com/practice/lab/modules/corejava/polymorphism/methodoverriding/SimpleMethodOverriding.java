@@ -1,5 +1,9 @@
 package com.practice.lab.modules.corejava.polymorphism.methodoverriding;
 
+// Method Overriding is also called as Runtime-Polymorphism
+// It is also called as Dynamic Polymorphism
+
+
 class Animal {
     public void sound() {
         System.out.println("Animal makes different sounds!");
