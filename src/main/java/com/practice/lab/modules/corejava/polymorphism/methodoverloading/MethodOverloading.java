@@ -47,7 +47,6 @@ public class MethodOverloading {
 
                 System.out.println("Sum of two given numbers is : " + twoValue);
                 break;
-
             default:
                 System.out.println("Invalid Choice! Please Start Again");
                 break;
