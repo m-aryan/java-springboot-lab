@@ -5,6 +5,9 @@ package com.practice.lab.modules.corejava.polymorphism.methodoverriding;
 // Method Overriding is also called as Runtime-Polymorphism
 // It is also called as Dynamic Polymorphism
 
+// This Code can also be used as a Complex Example for
+// com/practice/lab/modules/corejava/abstraction/AbstractionMain.java
+
 
 abstract class Payment {
     private String customerName;
