@@ -1,83 +1,126 @@
-# Payment Processing System
+# Problem Statement: Payment System Using Abstract Classes and Interfaces
 
-## Objective
+## 1. Understand the Requirement
 
-Build a Java-based Payment Processing System using **Abstract Classes, Interfaces, Inheritance, and Runtime
-Polymorphism**.
+Imagine we are building a payment application.
 
-## Background
+Our application supports three payment methods:
 
-A payment application needs to support multiple payment methods. Initially, the application must support:
+1. Credit Card
+2. UPI
+3. Net Banking
 
-1. Credit Card Payment
-2. UPI Payment
-3. Net Banking Payment
+All three payment methods share some common properties and operations.
 
-Each payment method has common properties and operations. However, each method must process payments differently.
+**Common properties and operations:**
 
-## Functional Requirements
+- Every payment must have a transaction ID.
+- Every payment must have an amount.
+- Every payment must support payment processing.
+- Every payment should be able to display its details.
 
-### 1. Create an Abstract Class: `Payment`
+**Additional capabilities:**
 
-The class must contain:
+- Some payment methods support refunds.
+- Payment methods can send notifications.
 
-- `transactionId` – String
-- `amount` – double
+**Payment-specific behaviour:**
 
-Implement the following:
+- Credit Card has card-specific payment processing.
+- UPI has UPI-specific payment processing.
+- Net Banking has bank-specific payment processing.
 
-- A parameterized constructor to initialize the fields.
-- A concrete method `showPaymentDetails()` to display transaction details.
-- An abstract method `processPayment()`.
+Our goal is to design the classes so that:
 
-### 2. Create an Interface: `Refundable`
+- We avoid code duplication.
+- We maintain a common structure for all payment methods.
+- Each payment method can implement its own payment processing logic.
+- We can add optional capabilities without forcing every payment class to implement them.
 
-The interface must declare:
+---
 
-- `processRefund()` – Handles payment refunds.
+## 2. Identify What Should Be an Abstract Class and What Should Be an Interface
 
-### 3. Create an Interface: `Notifiable`
+Before writing code, analyse the requirements and decide which Java concept fits each requirement.
 
-The interface must declare:
+| Requirement             | Design Choice  | Reason                                                       |
+|-------------------------|----------------|--------------------------------------------------------------|
+| Transaction ID          | Abstract Class | Shared data                                                  |
+| Payment Amount          | Abstract Class | Shared data                                                  |
+| Payment Processing      | Abstract Class | Common parent behaviour with payment-specific implementation |
+| Display Payment Details | Abstract Class | Shared operation                                             |
+| Refund Capability       | Interface      | Separate capability                                          |
+| Notification Capability | Interface      | Separate capability                                          |
 
-- `sendNotification()` – Sends a payment confirmation notification.
+---
 
-### 4. Implement the Payment Methods
+### Why This Design?
 
-Create the following classes:
+**Abstract Class: `Payment`**
 
-**CreditCardPayment**
+The `Payment` abstract class represents the common structure of all payment methods.
 
-- Must extend `Payment`.
-- Must implement `Refundable`.
-- Must implement `Notifiable`.
-- Must provide its own implementation of all required methods.
+It contains:
 
-**UPIPayment**
+- `transactionId`
+- `amount`
+- `showDetails()`
+- `processPayment()` (abstract method)
 
-- Must extend `Payment`.
-- Must implement `Refundable`.
-- Must implement `Notifiable`.
-- Must provide its own implementation of all required methods.
+Every payment method inherits this common structure.
 
-**NetBankingPayment**
+**Interfaces: `Refundable` and `Notifiable`**
 
-- Must extend `Payment`.
-- Must implement `Notifiable`.
-- Must provide its own implementation of all required methods.
-- Refund support is not required.
+These interfaces represent additional capabilities.
 
-### 5. Main Class: `PaymentMain`
+- `Refundable` defines `processRefund()`.
+- `Notifiable` defines `sendNotification()`.
 
-Implement the following:
+A payment class can implement either interface or both interfaces, depending on its requirements.
 
-- Create objects for all three payment methods.
-- Display payment details.
-- Process each payment.
-- Process refunds for Credit Card and UPI payments.
-- Send payment notifications.
+## 3. Class Diagram
 
-## Expected Outcome
+The proposed design looks like this:
 
-The application should demonstrate how an abstract class provides common state and behavior, while interfaces define
-separate capabilities that different payment methods can implement.
+```mermaid
+classDiagram
+    direction TB
+
+    class Payment {
+        <<abstract>>
+        -String transactionId
+        -double amount
+        +showDetails()
+        +processPayment()*
+    }
+
+    class CreditCardPayment
+    class UPIPayment
+    class NetBankingPayment
+
+    class Refundable {
+        <<interface>>
+        +processRefund()
+    }
+
+    class Notifiable {
+        <<interface>>
+        +sendNotification()
+    }
+
+    Payment <|-- CreditCardPayment
+    Payment <|-- UPIPayment
+    Payment <|-- NetBankingPayment
+    Refundable <|.. CreditCardPayment
+    Refundable <|.. UPIPayment
+    Notifiable <|.. CreditCardPayment
+    Notifiable <|.. NetBankingPayment
+```
+
+**Important:**
+
+- `CreditCardPayment`, `UPIPayment`, and `NetBankingPayment` extend the `Payment` abstract class.
+- The payment classes can implement `Refundable`, `Notifiable`, or both.
+- The abstract `processPayment()` method must be implemented by each concrete payment class.
+
+```
