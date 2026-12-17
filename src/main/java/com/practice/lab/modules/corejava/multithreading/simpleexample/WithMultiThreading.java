@@ -1,4 +1,4 @@
-package com.practice.lab.modules.corejava.multithreading;
+package com.practice.lab.modules.corejava.multithreading.simpleexample;
 
 public class WithMultiThreading {
     public static void main(String[] args) throws InterruptedException {
