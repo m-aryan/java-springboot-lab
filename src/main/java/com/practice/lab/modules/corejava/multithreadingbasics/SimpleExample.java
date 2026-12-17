@@ -1,4 +1,4 @@
-package com.practice.lab.modules.corejava.multithreading;
+package com.practice.lab.modules.corejava.multithreadingbasics;
 
 // synchronized is used while declaring a shared method/resource
 // so that even in multithreading only one single thread can use the resource at once

@@ -1,4 +1,4 @@
-package com.practice.lab.modules.corejava.multithreading;
+package com.practice.lab.modules.corejava.multithreadingbasics;
 
 
 // Check the current thread
